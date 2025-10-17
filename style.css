@@ -212,3 +212,107 @@ footer {
   from { box-shadow: 0 0 10px var(--green); }
   to { box-shadow: 0 0 25px var(--green); }
 }
+/* ===================== */
+/* NAVBAR DESKTOP STYLE */
+/* ===================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(15, 16, 20, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+}
+.logo span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 500;
+}
+.nav-links a:hover {
+  color: var(--green);
+}
+
+/* ===================== */
+/* HAMBURGER MENU STYLE */
+/* ===================== */
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+.menu-icon div {
+  width: 25px;
+  height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* ===================== */
+/* MOBILE VIEW */
+/* ===================== */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: rgba(20, 22, 28, 0.95);
+    width: 200px;
+    height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    gap: 0;
+    transition: height 0.3s ease;
+    border-left: 1px solid #222;
+    border-bottom: 1px solid #222;
+  }
+
+  .nav-links.open {
+    height: 250px;
+    padding: 10px 20px;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+    width: 100%;
+    color: var(--text);
+    border-bottom: 1px solid #222;
+  }
+
+  .nav-links a:hover {
+    color: var(--green);
+  }
+}
+.nav-links.open a {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
